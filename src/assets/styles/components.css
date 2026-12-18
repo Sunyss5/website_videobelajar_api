@@ -1,0 +1,405 @@
+/* ==================== BUTTON COMPONENTS ==================== */
+
+/* Button Base */
+.btn{
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-body-medium-bold);
+    font-weight: var(--font-weight-body-medium-bold);
+    line-height: var(--font-lineheight-body-medium-bold);
+    letter-spacing: var(--font-letterspacing-body-medium-bold);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 42px;
+    padding: 10px 26px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+/* Button Variants: Primary */
+.button-primary-contained{
+    color: var(--text-light-primary);
+    background-color: var(--primary-default);
+}
+.button-primary-shadow{
+    color: var(--primary-default);
+    background-color: var(--primary-100);
+}
+.button-primary-outlined{
+    color: var(--primary-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--primary-default);
+}
+
+/* Button Variants: Secondary */
+.button-secondary-contained{
+    color: var(--text-light-primary);
+    background-color: var(--secondary-default);
+}
+.button-secondary-shadow{
+    color: var(--secondary-default);
+    background-color: var(--secondary-100);
+}
+.button-secondary-outlined{
+    color: var(--secondary-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--secondary-default);
+}
+
+/* Button Variants: Disabled */
+.button-disabled-contained{
+    color: var(--text-dark-disabled);
+    background-color: var(--greyscale-400);
+}
+.button-disabled-shadow{
+    color: var(--text-dark-disabled);
+    background-color: var(--greyscale-300);
+}
+.button-disabled-outlined{
+    color: var(--text-dark-disabled);
+    background-color: var(--greyscale-200);
+    border-color: var(--disabled-default);
+}
+
+
+.button-danger-shadow {
+    color: var(--error-default);
+    background-color: var(--error-background);
+}
+
+/* ==================== CHIP & BADGE COMPONENTS ==================== */
+
+/* Chip Base */
+.chip{
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-body-small-regular);
+    font-weight: var(--font-weight-body-small-regular);
+    line-height: var(--font-lineheight-body-small-regular);
+    letter-spacing: var(--font-letterspacing-body-small-regular);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+}
+
+/* success */
+.chip-success-shadow{
+    color: var(--success-default);
+    background-color: var(--success-background);
+}
+.chip-success-contained{
+    color: var(--text-light-primary);
+    background-color: var(--success-default);
+}
+.chip-success-outlined{
+    color: var(--success-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--success-default);
+}
+
+/* info */
+.chip-info-shadow{
+    color: var(--info-default);
+    background-color: var(--info-background);
+}
+.chip-info-contained{
+    color: var(--text-light-primary);
+    background-color: var(--info-default);
+}
+.chip-info-outlined{
+    color: var(--info-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--info-default);
+}
+
+/* warning */
+.chip-warning-shadow{
+    color: var(--warning-default);
+    background-color: var(--warning-background);
+}
+.chip-warning-contained{
+    color: var(--text-light-primary);
+    background-color: var(--warning-default);
+}
+.chip-warning-outlined{
+    color: var(--warning-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--warning-default);
+}
+
+/* error */
+.chip-error-shadow{
+    color: var(--error-default);
+    background-color: var(--error-background);
+}
+.chip-error-contained{
+    color: var(--text-light-primary);
+    background-color: var(--error-default);
+}
+.chip-error-outlined{
+    color: var(--error-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--error-default);
+}
+
+/* primary */
+.chip-primary-shadow{
+    color: var(--primary-default);
+    background-color: var(--primary-100);
+}
+.chip-primary-contained{
+    color: var(--text-light-primary);
+    background-color: var(--primary-default);
+}
+.chip-primary-outlined{
+    color: var(--primary-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--primary-default);
+}
+
+/* secondary */
+.chip-secondary-shadow{
+    color: var(--secondary-default);
+    background-color: var(--secondary-100);
+}
+.chip-secondary-contained{
+    color: var(--text-light-primary);
+    background-color: var(--secondary-default);
+}
+.chip-secondary-outlined{
+    color: var(--secondary-default);
+    background-color: var(--text-light-primary);
+    border-color: var(--secondary-default);
+}
+
+/* disabled */
+.chip-disabled-shadow{
+    color: var(--text-dark-disabled);
+    background-color: var(--greyscale-300);
+}
+.chip-disabled-contained{
+    color: var(--text-dark-disabled);
+    background-color: var(--greyscale-400);
+}
+.chip-disabled-outlined{
+    color: var(--text-dark-disabled);
+    background-color: var(--greyscale-200);
+    border-color: var(--greyscale-500);
+}
+
+/* ==================== FORM CONTROLS (CHECKBOX, RADIO, SWITCH) ==================== */
+
+/* Checkbox Component */
+.checkbox-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body-medium-regular);
+    font-weight: var(--font-weight-body-medium-regular);
+    line-height: var(--font-lineheight-body-medium-regular);
+    letter-spacing: var(--font-letterspacing-body-medium-regular);
+    color: var(--text-dark-secondary);
+}
+
+.checkbox-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1px solid var(--primary-default);
+    background-color: var(--primary-100);
+    outline: none;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+}
+
+/* Checked state */
+.checkbox-input:checked {
+    background-color: var(--primary-default);
+    border-color: var(--primary-default);
+    margin-bottom: 4px;
+}
+
+.checkbox-input:checked::before {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid var(--text-light-primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 2px;
+}
+
+/* Disabled state */
+.checkbox-container:has(.checkbox-input:disabled) {
+    cursor: not-allowed;
+    color: var(--text-dark-disabled);
+}
+
+.checkbox-input:disabled {
+    cursor: not-allowed;
+    background-color: var(--greyscale-300);
+    border-color: var(--greyscale-300);
+    margin-bottom: 4px;
+}
+
+.checkbox-input:disabled::before {
+    content: "";
+    width: 4px;
+    height: 8px;
+    border: solid var(--text-light-primary);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 2px;
+}
+
+/* Radio Button Component */
+.radio-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body-medium-regular);
+    font-weight: var(--font-weight-body-medium-regular);
+    line-height: var(--font-lineheight-body-medium-regular);
+    letter-spacing: var(--font-letterspacing-body-medium-regular);
+    color: var(--text-dark-secondary);
+}
+
+.radio-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--primary-default);
+    background-color: var(--other-primarybackground);
+    outline: none;
+    cursor: pointer;
+    display: grid;
+    place-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    margin-bottom: 4px;
+}
+
+/* Checked state */
+.radio-input:checked::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary-default);
+}
+
+/* Disabled state */
+.radio-container:has(.radio-input:disabled) {
+    cursor: not-allowed;
+    color: var(--text-dark-disabled);
+}
+
+.radio-input:disabled {
+    cursor: not-allowed;
+    border-color: var(--greyscale-300);
+    background-color: var(--other-primarybackground);
+    margin-bottom: 4px;
+}
+
+.radio-input:disabled::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--greyscale-300);
+}
+
+/* Switch (Toggle) Component */
+.switch-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body-medium-regular);
+    font-weight: var(--font-weight-body-medium-regular);
+    line-height: var(--font-lineheight-body-medium-regular);
+    letter-spacing: var(--font-letterspacing-body-medium-regular);
+    color: var(--text-dark-primary);
+}
+
+.switch-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 38px;
+    height: 22px;
+    border-radius: 30px;
+    background-color: var(--primary-100);
+    outline: none;
+    cursor: pointer;
+    position: relative;
+    transition: background-color 0.25s ease;
+    flex-shrink: 0;
+}
+
+/* Bulatan tombol geser (Handle) */
+.switch-input::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--greyscale-50);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    top: 3px;
+    left: 3px;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+/* Active / Checked state (State=True) */
+.switch-input:checked {
+    background-color: var(--primary-default);
+}
+
+.switch-input:checked::before {
+    transform: translateX(16px);
+}
+
+/* Disabled state */
+.switch-container:has(.switch-input:disabled) {
+    cursor: not-allowed;
+    color: var(--text-dark-disabled);
+}
+
+.switch-input:disabled {
+    cursor: not-allowed;
+    background-color: var(--greyscale-200);
+}
+
+.switch-input:disabled::before {
+    background-color: var(--greyscale-500);
+    box-shadow: none;
+}
+
+.switch-input:disabled:checked {
+    background-color: var(--greyscale-200);
+}
+
+.switch-input:disabled:checked::before {
+    transform: translateX(16px);
+    background-color: var(--greyscale-500);
+}
