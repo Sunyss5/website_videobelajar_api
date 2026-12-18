@@ -6,10 +6,13 @@ import CourseModal from "./CourseModal";
 
 export default function Course({
   courses,
+  isLoading,
+  isSubmitting,
+  error,
+  onRefresh,
   onAddCourse,
   onUpdateCourse,
   onDeleteCourse,
-  onResetCourses,
 }) {
   const [activeCategory, setActiveCategory] = useState("Semua Kelas");
   const [searchQuery, setSearchQuery] = useState("");
@@ -38,9 +41,20 @@ export default function Course({
     setIsModalOpen(true);
   };
 
-  const handleDeleteClick = (course) => {
+  const handleDeleteClick = async (course) => {
     if (window.confirm(`Yakin ingin menghapus kelas "${course.title}"?`)) {
-      onDeleteCourse(course.id);
+      await onDeleteCourse(course.id);
+    }
+  };
+
+  const handleModalSubmit = async (formData) => {
+    const result = editingCourse
+      ? await onUpdateCourse(formData)
+      : await onAddCourse(formData);
+
+    if (result?.success) {
+      setIsModalOpen(false);
+      setEditingCourse(null);
     }
   };
 
@@ -60,24 +74,21 @@ export default function Course({
             type="button"
             className="btn button-primary-contained"
             onClick={handleOpenAdd}
+            disabled={isLoading || isSubmitting}
           >
             + Tambah Kelas
           </button>
           <button
             type="button"
             className="btn button-primary-outlined"
-            onClick={() => {
-              if (window.confirm("Kembalikan semua data kelas ke data awal?")) {
-                onResetCourses();
-                setActiveCategory("Semua Kelas");
-                setSearchQuery("");
-              }
-            }}
+            onClick={onRefresh}
+            disabled={isLoading || isSubmitting}
           >
-            Reset Data
+            {isLoading ? "Memuat..." : "Muat Ulang"}
           </button>
         </div>
       </div>
+
       <div className="course-controls">
         <nav className="course-tab">
           {COURSE_CATEGORIES.map((category) => (
@@ -101,7 +112,26 @@ export default function Course({
           onChange={(e) => setSearchQuery(e.target.value)}
         />
       </div>
-      {filteredCourses.length > 0 ? (
+
+      {error && (
+        <div className="course-error-box" role="alert">
+          <p className="body-medium-medium">{error}</p>
+          <button
+            type="button"
+            className="btn button-primary-outlined"
+            onClick={onRefresh}
+            disabled={isLoading}
+          >
+            Coba Lagi
+          </button>
+        </div>
+      )}
+
+      {isLoading ? (
+        <div className="course-status-box">
+          <p className="body-medium-medium">Memuat daftar kelas dari server...</p>
+        </div>
+      ) : filteredCourses.length > 0 ? (
         <div className="course-grid-container">
           {filteredCourses.map((course) => (
             <Card
@@ -109,6 +139,7 @@ export default function Course({
               course={course}
               onEdit={handleOpenEdit}
               onDelete={handleDeleteClick}
+              disabled={isSubmitting}
             />
           ))}
         </div>
@@ -117,23 +148,19 @@ export default function Course({
           Kelas tidak ditemukan. Coba kata kunci atau kategori lain.
         </p>
       )}
+
       {isModalOpen && (
         <CourseModal
           key={editingCourse ? editingCourse.id : "new"}
           initialData={editingCourse}
+          isSubmitting={isSubmitting}
           onClose={() => {
-            setIsModalOpen(false);
-            setEditingCourse(null);
-          }}
-          onSubmit={(formData) => {
-            if (editingCourse) {
-              onUpdateCourse(formData);
-            } else {
-              onAddCourse(formData);
+            if (!isSubmitting) {
+              setIsModalOpen(false);
+              setEditingCourse(null);
             }
-            setIsModalOpen(false);
-            setEditingCourse(null);
           }}
+          onSubmit={handleModalSubmit}
         />
       )}
     </section>

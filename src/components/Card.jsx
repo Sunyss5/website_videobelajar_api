@@ -1,6 +1,6 @@
 import "../assets/styles/main.css";
 
-export default function Card({ course, onEdit, onDelete }) {
+export default function Card({ course, onEdit, onDelete, disabled = false }) {
   return (
     <article className="card-container">
       <img

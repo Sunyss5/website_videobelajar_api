@@ -5,7 +5,12 @@ const FORM_CATEGORIES = COURSE_CATEGORIES.filter(
   (cat) => cat !== "Semua Kelas",
 );
 
-export default function CourseModal({ initialData, onClose, onSubmit }) {
+export default function CourseModal({
+  initialData,
+  isSubmitting = false,
+  onClose,
+  onSubmit,
+}) {
   const isEditing = Boolean(initialData);
 
   const [title, setTitle] = useState(initialData?.title ?? "");
@@ -47,7 +52,10 @@ export default function CourseModal({ initialData, onClose, onSubmit }) {
       price: Number(price),
       rating: Number(rating),
       reviewCount: Number(reviewCount),
-      thumbnail: initialData?.thumbnail ?? "",
+      thumbnailIndex:
+        initialData?.thumbnailIndex ?? Math.floor(Math.random() * 9) + 1,
+      avatarIndex:
+        initialData?.avatarIndex ?? Math.floor(Math.random() * 9) + 1,
     });
   };
 
@@ -55,8 +63,15 @@ export default function CourseModal({ initialData, onClose, onSubmit }) {
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
-          <h4 className="heading-4">{isEditing ? "Edit Kelas" : "Tambah Kelas Baru"}</h4>
-          <button type="button" className="modal-close" onClick={onClose}>
+          <h4 className="heading-4">
+            {isEditing ? "Edit Kelas" : "Tambah Kelas Baru"}
+          </h4>
+          <button
+            type="button"
+            className="modal-close"
+            onClick={onClose}
+            disabled={isSubmitting}
+          >
             &times;
           </button>
         </div>
@@ -194,11 +209,20 @@ export default function CourseModal({ initialData, onClose, onSubmit }) {
               type="button"
               className="btn button-primary-outlined"
               onClick={onClose}
+              disabled={isSubmitting}
             >
               Batal
             </button>
-            <button type="submit" className="btn button-primary-contained">
-              {isEditing ? "Simpan Perubahan" : "Simpan Kelas"}
+            <button
+              type="submit"
+              className="btn button-primary-contained"
+              disabled={isSubmitting}
+            >
+              {isSubmitting
+                ? "Menyimpan..."
+                : isEditing
+                  ? "Simpan Perubahan"
+                  : "Simpan Kelas"}
             </button>
           </div>
         </form>
