@@ -8,8 +8,13 @@ const instructors = import.meta.glob("../assets/card-instructor-*.png", {
   import: "default",
 });
 
-const getThumbnail = (num) => thumbnails[`../assets/card-thumbnail-${num}.jpg`];
-const getInstructor = (num) => instructors[`../assets/card-instructor-${num}.png`];
+export const getThumbnail = (num) =>
+  thumbnails[`../assets/card-thumbnail-${num}.jpg`] ||
+  thumbnails["../assets/card-thumbnail-1.jpg"];
+
+export const getInstructor = (num) =>
+  instructors[`../assets/card-instructor-${num}.png`] ||
+  instructors["../assets/card-instructor-1.png"];
 
 export const DEFAULT_THUMBNAIL = getThumbnail(1);
 export const DEFAULT_INSTRUCTOR_AVATAR = getInstructor(1);
