@@ -82,6 +82,7 @@ export default function Card({ course, onEdit, onDelete, disabled = false }) {
           type="button"
           className="btn-card button-secondary-shadow"
           onClick={() => onEdit(course)}
+          disabled={disabled}
         >
           Edit
         </button>
@@ -89,6 +90,7 @@ export default function Card({ course, onEdit, onDelete, disabled = false }) {
           type="button"
           className="btn-card button-danger-shadow"
           onClick={() => onDelete(course)}
+          disabled={disabled}
         >
           Hapus
         </button>
